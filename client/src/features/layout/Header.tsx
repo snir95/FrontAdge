@@ -56,12 +56,15 @@ export function Header() {
         <input
           type="date"
           value={toDateValue(dateRange.start)}
-          onChange={(e) =>
+          max={toDateValue(dateRange.end)}
+          onChange={(e) => {
+            const newStart = e.target.value;
+            if (newStart > toDateValue(dateRange.end)) return;
             setDateRange({
               ...dateRange,
-              start: new Date(e.target.value).toISOString(),
-            })
-          }
+              start: new Date(newStart).toISOString(),
+            });
+          }}
           className="px-2.5 py-1.5 text-sm rounded-md outline-none flex-1 md:flex-none"
           style={inputStyle}
         />
@@ -74,12 +77,15 @@ export function Header() {
         <input
           type="date"
           value={toDateValue(dateRange.end)}
-          onChange={(e) =>
+          min={toDateValue(dateRange.start)}
+          onChange={(e) => {
+            const newEnd = e.target.value;
+            if (newEnd < toDateValue(dateRange.start)) return;
             setDateRange({
               ...dateRange,
-              end: new Date(e.target.value).toISOString(),
-            })
-          }
+              end: new Date(newEnd).toISOString(),
+            });
+          }}
           className="px-2.5 py-1.5 text-sm rounded-md outline-none flex-1 md:flex-none"
           style={inputStyle}
         />
